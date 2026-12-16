@@ -6,8 +6,9 @@ import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 
 const links = [
-  { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
   { id: "workflow", label: "How I work" },
   { id: "learning", label: "Learning" },
   { id: "contact", label: "Contact" },

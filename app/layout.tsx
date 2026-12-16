@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import Backdrop from "@/components/Backdrop";
 import SmoothScroll from "@/components/SmoothScroll";
 import { site } from "@/data/site";
 
@@ -17,20 +18,58 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+const title = `${site.name} | ${site.role}`;
+
 export const metadata: Metadata = {
-  title: `${site.name} | ${site.role}`,
+  metadataBase: new URL(site.url),
+  title,
   description: site.intro,
+  keywords: [
+    site.name,
+    "full stack developer",
+    "Next.js developer",
+    "MERN stack",
+    "PostgreSQL",
+    "Prisma",
+    "portfolio",
+  ],
+  authors: [{ name: site.name }],
   openGraph: {
-    title: `${site.name} | ${site.role}`,
+    title,
     description: site.intro,
     type: "website",
+    url: site.url,
+    siteName: site.name,
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.intro,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0E1424",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  sameAs: [site.github, site.linkedin],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <Backdrop />
         <SmoothScroll />
         {children}
       </body>

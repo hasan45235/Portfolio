@@ -9,9 +9,13 @@ export type Project = {
   summary: string;
   stack: string[];
   hue: number; // 0-360, colour of the placeholder preview (ignored if you add an image)
-  image?: string; // optional screenshot, e.g. "/projects/taskboard.png" (put the file in /public/projects)
+  image?: string; // screenshot, e.g. "/projects/taskboard.png" (file goes in /public/projects)
   live?: string; // link to the deployed app (leave out if none)
   repo?: string; // link to the GitHub repository
+  // Case study (opens when someone clicks the project). All optional.
+  problem?: string;
+  built?: string[];
+  learned?: string;
 };
 
 export const site = {
@@ -20,15 +24,36 @@ export const site = {
   intro:
     "I build full stack web and mobile apps with Next.js, the MERN stack and PostgreSQL.",
 
+  // TODO: after your first Vercel deploy, put your real address here.
+  // It's used for the link preview image (LinkedIn, WhatsApp) and Google.
+  url: "https://your-portfolio.vercel.app",
+
   // TODO: replace these with your real links
   email: "your.email@example.com",
   github: "https://github.com/your-username",
   linkedin: "https://www.linkedin.com/in/your-username",
 
+  // Your photo: put the file in /public and set the path, e.g. "/photo.jpg"
+  // (a square or portrait photo works best). Leave undefined to show your initials.
+  photo: undefined as string | undefined,
+
+  // Your resume: put the PDF in /public and set the path, e.g. "/resume.pdf".
+  // Leave undefined to hide the Download button.
+  resume: undefined as string | undefined,
+
   availability: "Open to work",
 
   // Shown in the hero's API-response card
   stackShort: ["MERN", "Next.js", "PostgreSQL", "Prisma"],
+};
+
+export const about = {
+  // Keep it to two short paragraphs. Replace with your own words.
+  bio: [
+    "I'm a full stack developer who builds web and mobile apps with Next.js and the MERN stack, backed by PostgreSQL and Prisma. I like taking an idea from an empty folder to something people can actually use.",
+    "I'm also learning data engineering, and I use AI tools to move faster while reviewing and testing everything that ships.",
+  ],
+  goTo: ["Next.js", "PostgreSQL", "Prisma"],
 };
 
 export const skills: { group: string; items: string[] }[] = [
@@ -49,6 +74,15 @@ export const projects: Project[] = [
     hue: 205,
     live: "https://example.com",
     repo: "https://github.com/your-username/taskboard",
+    problem:
+      "Small teams juggle tasks across chat and spreadsheets, and nobody sees changes as they happen.",
+    built: [
+      "Email sign-in with secure sessions",
+      "Boards, lists and cards with drag and drop",
+      "Live updates over Socket.io, so everyone sees the same board",
+    ],
+    learned:
+      "Keeping the screen in sync with the server taught me to plan for conflicts, like two people moving the same card at once.",
   },
   {
     title: "ShopLane",
@@ -59,6 +93,15 @@ export const projects: Project[] = [
     hue: 265,
     live: "https://example.com",
     repo: "https://github.com/your-username/shoplane",
+    problem:
+      "Small shops want to sell online without paying for a heavy platform they'll never fully use.",
+    built: [
+      "Product catalog and search with Prisma and PostgreSQL",
+      "Cart and card payments through Stripe Checkout",
+      "Admin page to manage products and orders",
+    ],
+    learned:
+      "Modeling orders, prices and stock in a relational database, and making payments safe to retry.",
   },
   {
     title: "Pocket Ledger",
@@ -68,6 +111,13 @@ export const projects: Project[] = [
     stack: ["React Native", "Node.js", "PostgreSQL"],
     hue: 155,
     repo: "https://github.com/your-username/pocket-ledger",
+    problem: "Tracking small daily spending is easy to forget and tedious to review.",
+    built: [
+      "A quick-add screen: amount, category, done",
+      "Monthly summary of spending by category",
+      "Node API with PostgreSQL storage",
+    ],
+    learned: "Designing for a phone: fast input, small screens and spotty connections.",
   },
   {
     title: "Linkly",
@@ -78,6 +128,13 @@ export const projects: Project[] = [
     hue: 35,
     live: "https://example.com",
     repo: "https://github.com/your-username/linkly",
+    problem: "Short links are handy, but you rarely learn which ones people actually click.",
+    built: [
+      "Short link creation with custom aliases",
+      "Click tracking by day and referrer",
+      "A simple dashboard with charts",
+    ],
+    learned: "Writing efficient queries for analytics data, and adding indexes where it counted.",
   },
 ];
 

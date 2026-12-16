@@ -1,11 +1,12 @@
 import { Bug, Compass, Eye, Github, Linkedin } from "lucide-react";
+import About from "@/components/About";
 import BackToTop from "@/components/BackToTop";
 import CopyEmail from "@/components/CopyEmail";
 import Hero from "@/components/Hero";
 import LearningPath from "@/components/LearningPath";
 import Marquee from "@/components/Marquee";
 import Navbar from "@/components/Navbar";
-import ProjectRow from "@/components/ProjectRow";
+import ProjectsList from "@/components/ProjectsList";
 import Reveal from "@/components/Reveal";
 import ScrollProgress from "@/components/ScrollProgress";
 import Section from "@/components/Section";
@@ -23,6 +24,14 @@ export default function Home() {
       <main id="top">
         <Hero />
         <Marquee />
+
+        <Section id="projects" title="Projects">
+          <ProjectsList projects={projects} />
+        </Section>
+
+        <Section id="about" title="About">
+          <About />
+        </Section>
 
         <Section id="skills" title="Skills">
           <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
@@ -48,14 +57,6 @@ export default function Home() {
               </Reveal>
             ))}
           </dl>
-        </Section>
-
-        <Section id="projects" title="Projects">
-          <ul className="space-y-6">
-            {projects.map((p) => (
-              <ProjectRow key={p.title} project={p} />
-            ))}
-          </ul>
         </Section>
 
         <Section id="workflow" title="How I work">
