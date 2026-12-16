@@ -23,9 +23,23 @@ const config: Config = {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
         },
+        "palette-in": {
+          from: { opacity: "0", transform: "translateY(-8px) scale(0.98)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "palette-out": {
+          from: { opacity: "1", transform: "none" },
+          to: { opacity: "0", transform: "translateY(-8px) scale(0.98)" },
+        },
+        "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+        "fade-out": { from: { opacity: "1" }, to: { opacity: "0" } },
       },
       animation: {
         marquee: "marquee 40s linear infinite",
+        "palette-in": "palette-in 160ms ease-out",
+        "palette-out": "palette-out 120ms ease-in forwards",
+        "fade-in": "fade-in 160ms ease-out",
+        "fade-out": "fade-out 120ms ease-in forwards",
       },
     },
   },

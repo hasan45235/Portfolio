@@ -57,7 +57,30 @@ Portfolio
 - Replace the mock projects with real, deployed ones. Two solid full stack apps beat six tutorial clones.
 - Add a custom domain later (for example `muhammadhasan.dev`) in Vercel's Domains settings.
 
-## 6. Later upgrades
+## 6. Turn on the contact form (Resend)
+
+The form works out of the box on your computer, but it needs an email service to actually deliver messages.
+
+1. Create a free account at https://resend.com and create an API key.
+2. Copy `.env.example` to a new file named `.env.local` and fill in the values:
+   - `RESEND_API_KEY`: your key
+   - `CONTACT_TO_EMAIL`: the inbox that should receive messages (use the same email you signed up to Resend with while testing)
+3. Restart `npm run dev` and send yourself a test message.
+4. On Vercel: open your project, then Settings, then Environment Variables, and add the same two values. Redeploy.
+
+`.env.local` is ignored by git, so your key never goes to GitHub. Never paste it into a file that gets committed.
+
+Until the keys are set, the form shows a friendly error and points visitors to your email address.
+
+Spam protection built in: a hidden trap field, a minimum fill-in time, a limit of 3 messages per 10 minutes per visitor, and a same-site check.
+
+To send from your own address (for example contact@yourdomain.com), verify a domain in Resend and set `CONTACT_FROM_EMAIL`.
+
+## 7. Command menu
+
+Press Ctrl+K (Cmd+K on Mac), or tap the search button in the navbar, to jump to any section, open a project, copy your email, or open GitHub and LinkedIn.
+
+## 8. Later upgrades
 
 - A working contact form with Resend, or a message inbox using PostgreSQL and Prisma
 - A project case study page for each project

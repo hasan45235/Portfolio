@@ -1,8 +1,10 @@
-import { Bug, Compass, Eye, Github, Linkedin } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import About from "@/components/About";
 import BackToTop from "@/components/BackToTop";
+import ContactForm from "@/components/ContactForm";
 import CopyEmail from "@/components/CopyEmail";
 import Hero from "@/components/Hero";
+import HowIWork from "@/components/HowIWork";
 import LearningPath from "@/components/LearningPath";
 import Marquee from "@/components/Marquee";
 import Navbar from "@/components/Navbar";
@@ -10,10 +12,8 @@ import ProjectsList from "@/components/ProjectsList";
 import Reveal from "@/components/Reveal";
 import ScrollProgress from "@/components/ScrollProgress";
 import Section from "@/components/Section";
-import { learning, projects, site, skills, workflow } from "@/data/site";
+import { learning, projects, site, skills } from "@/data/site";
 import { techIcons } from "@/lib/icons";
-
-const workflowIcons = [Eye, Compass, Bug];
 
 export default function Home() {
   return (
@@ -60,23 +60,7 @@ export default function Home() {
         </Section>
 
         <Section id="workflow" title="How I work">
-          <Reveal>
-            <p className="max-w-xl text-lg leading-relaxed">{workflow.summary}</p>
-          </Reveal>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-3">
-            {workflow.points.map((pt, i) => {
-              const Icon = workflowIcons[i % workflowIcons.length];
-              return (
-                <Reveal as="li" key={pt.title} delay={i * 0.1}>
-                  <div className="h-full rounded-xl border border-line bg-panel/40 p-5 transition-colors duration-300 hover:border-accent/40">
-                    <Icon size={22} className="text-accent" />
-                    <h3 className="mt-4 font-display text-lg font-semibold">{pt.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{pt.text}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </ul>
+          <HowIWork />
         </Section>
 
         <Section id="learning" title="Learning now">
@@ -90,32 +74,38 @@ export default function Home() {
         </Section>
 
         <Section id="contact" title="Contact">
-          <Reveal>
-            <p className="max-w-xl font-display text-3xl font-semibold leading-tight sm:text-5xl">
-              Have a project or a role in mind? Send me a message.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <CopyEmail email={site.email} />
-            <div className="mt-6 flex gap-6 text-sm font-semibold">
-              <a
-                href={site.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-muted transition hover:text-fg"
-              >
-                <Github size={18} /> GitHub
-              </a>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-muted transition hover:text-fg"
-              >
-                <Linkedin size={18} /> LinkedIn
-              </a>
-            </div>
-          </Reveal>
+          <div className="grid gap-10 lg:grid-cols-2">
+            <Reveal>
+              <p className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
+                Have a project or a role in mind? Send me a message.
+              </p>
+              <p className="mt-4 max-w-sm leading-relaxed text-muted">
+                Use the form, or reach me directly. I usually reply within a day or two.
+              </p>
+              <CopyEmail email={site.email} />
+              <div className="mt-6 flex gap-6 text-sm font-semibold">
+                <a
+                  href={site.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-muted transition hover:text-fg"
+                >
+                  <Github size={18} /> GitHub
+                </a>
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-muted transition hover:text-fg"
+                >
+                  <Linkedin size={18} /> LinkedIn
+                </a>
+              </div>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <ContactForm />
+            </Reveal>
+          </div>
         </Section>
       </main>
 

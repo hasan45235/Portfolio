@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ExternalLink, Github, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/data/site";
-import "@/lib/scroll";
+import { lockScroll, unlockScroll } from "@/lib/scroll";
 import ProjectPreview from "./ProjectPreview";
 
 export default function CaseStudy({
@@ -22,11 +22,10 @@ export default function CaseStudy({
     closeRef.current?.focus();
 
     // Freeze the page behind the dialog
-    const lenis = window.__lenis;
-    if (lenis) lenis.stop();
-    else document.body.style.overflow = "hidden";
+    lockScroll();
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return; // e.g. the command palette already handled it
       if (e.key === "Escape") {
         onClose();
         return;
@@ -49,8 +48,7 @@ export default function CaseStudy({
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      if (lenis) lenis.start();
-      else document.body.style.overflow = "";
+      unlockScroll();
       trigger?.focus();
     };
   }, [onClose]);

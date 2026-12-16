@@ -168,21 +168,51 @@ export const learning = {
     "The goal: a small pipeline that pulls data from an API, cleans it and loads it into PostgreSQL.",
 };
 
+export type VisualLine = {
+  // cmd = a command, add/del = code changes, ok = passing check, note = comment, plain = output
+  kind: "cmd" | "add" | "del" | "ok" | "note" | "plain";
+  text: string;
+};
+
 export const workflow = {
   summary:
-    "I use AI tools every day to move faster. They help me scaffold features, explore options and write first drafts.",
-  points: [
+    "I use AI tools every day to move faster. Here's what a typical feature looks like, from first prompt to live site.",
+  steps: [
     {
-      title: "I read what it writes",
-      text: "Every piece of generated code gets reviewed and tested before it goes into a project.",
+      title: "Prompt",
+      text: "I describe the feature clearly and let AI draft a first version.",
+      visual: [
+        { kind: "cmd", text: "> Add a paginated GET /api/projects route using Prisma" },
+        { kind: "plain", text: "Drafting route handler..." },
+        { kind: "plain", text: "Created app/api/projects/route.ts" },
+      ] as VisualLine[],
     },
     {
-      title: "I make the decisions",
-      text: "Database design, structure and trade-offs are my calls. AI suggests, I choose.",
+      title: "Review",
+      text: "I read every line. If the logic or structure is wrong, I fix it or send it back.",
+      visual: [
+        { kind: "del", text: "- const all = await prisma.project.findMany()" },
+        { kind: "add", text: "+ const rows = await prisma.project.findMany({ take: 10, skip })" },
+        { kind: "note", text: "// first draft had no limit, so I changed it" },
+      ] as VisualLine[],
     },
     {
-      title: "I can debug it",
-      text: "When something breaks, I trace it to the cause instead of re-prompting until it works.",
+      title: "Test",
+      text: "I run it, try to break it, and check the edge cases the AI didn't think of.",
+      visual: [
+        { kind: "ok", text: "✓ returns 10 projects" },
+        { kind: "ok", text: "✓ rejects page=-1" },
+        { kind: "ok", text: "✓ empty page returns []" },
+      ] as VisualLine[],
+    },
+    {
+      title: "Ship",
+      text: "I push to GitHub, Vercel deploys, and I check the live site myself.",
+      visual: [
+        { kind: "cmd", text: "$ git push origin main" },
+        { kind: "plain", text: "Deploying to Vercel..." },
+        { kind: "ok", text: "✓ Live" },
+      ] as VisualLine[],
     },
   ],
 };
