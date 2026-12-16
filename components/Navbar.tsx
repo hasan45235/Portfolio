@@ -106,7 +106,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Open command menu"
-              className="inline-flex items-center gap-2 rounded-md border border-line px-2.5 py-2 text-muted transition hover:border-accent/60 hover:text-fg md:py-1.5"
+              className="inline-flex items-center gap-2 rounded-md border border-line p-3 text-muted transition hover:border-accent/60 hover:text-fg md:px-2.5 md:py-1.5"
             >
               <Search size={16} />
               <kbd className="hidden font-mono text-[11px] md:inline">{shortcut}</kbd>
@@ -117,7 +117,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="rounded-md border border-line p-2 text-muted transition hover:text-fg md:hidden"
+              className="rounded-md border border-line p-3 text-muted transition hover:text-fg md:hidden"
             >
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>

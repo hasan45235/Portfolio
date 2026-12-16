@@ -47,7 +47,7 @@ export default function Home() {
                           key={item}
                           className="flex items-center gap-2 rounded-full border border-line bg-panel/60 px-3 py-1.5 text-sm text-fg/90 transition duration-200 hover:-translate-y-0.5 hover:border-accent/60"
                         >
-                          {Icon && <Icon size={15} className="text-accent" />}
+                          {Icon && <Icon size={15} className="shrink-0 text-accent" />}
                           {item}
                         </li>
                       );
@@ -74,9 +74,9 @@ export default function Home() {
         </Section>
 
         <Section id="contact" title="Contact">
-          <div className="grid gap-10 lg:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <Reveal>
-              <p className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
+              <p className="font-display text-3xl font-semibold leading-tight sm:text-4xl md:text-3xl lg:text-4xl">
                 Have a project or a role in mind? Send me a message.
               </p>
               <p className="mt-4 max-w-sm leading-relaxed text-muted">
@@ -110,7 +110,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto max-w-6xl px-6 py-8 text-sm text-muted">
+        <div className="mx-auto max-w-6xl px-6 pb-24 pr-20 pt-8 text-sm text-muted sm:py-8 sm:pr-6">
           &copy; {new Date().getFullYear()} {site.name}. Built with Next.js and Tailwind CSS.
         </div>
       </footer>

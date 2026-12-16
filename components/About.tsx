@@ -18,14 +18,14 @@ export default function About() {
     <div className="grid gap-4 md:grid-cols-6">
       {/* Photo */}
       <Reveal className="md:col-span-2 md:row-span-2">
-        <div className="relative h-full min-h-[300px] overflow-hidden rounded-xl border border-line">
+        <div className="relative h-full min-h-[260px] overflow-hidden rounded-xl border border-line md:min-h-[300px]">
           {site.photo ? (
             <Image
               src={site.photo}
               alt={`Portrait of ${site.name}`}
               fill
               sizes="(min-width: 768px) 280px, 100vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
           ) : (
             <div
@@ -82,7 +82,7 @@ export default function About() {
               const Icon = techIcons[name];
               return (
                 <li key={name} className="flex items-center gap-3 text-muted">
-                  {Icon && <Icon size={20} className="text-accent" />}
+                  {Icon && <Icon size={20} className="shrink-0 text-accent" />}
                   {name}
                 </li>
               );

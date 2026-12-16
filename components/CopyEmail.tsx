@@ -28,7 +28,7 @@ export default function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex items-center gap-2 rounded-md border border-line px-5 py-3 text-sm font-semibold transition hover:border-accent hover:text-accent"
+        className="inline-flex max-w-full items-center gap-2 rounded-md border border-line px-5 py-3 text-left text-sm font-semibold transition hover:border-accent hover:text-accent"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
@@ -37,12 +37,12 @@ export default function CopyEmail({ email }: { email: string }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.7 }}
             transition={{ duration: 0.15 }}
-            className="flex"
+            className="flex shrink-0"
           >
             {copied ? <Check size={18} /> : <Copy size={18} />}
           </motion.span>
         </AnimatePresence>
-        {copied ? "Email copied" : email}
+        <span className="min-w-0 break-all">{copied ? "Email copied" : email}</span>
       </button>
       <span className="sr-only" aria-live="polite">
         {copied ? "Email address copied to clipboard" : ""}

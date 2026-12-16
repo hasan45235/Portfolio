@@ -24,7 +24,7 @@ export default function ProjectRow({
     <Reveal as="li">
       <article
         onMouseMove={onMove}
-        className="group relative grid gap-6 overflow-hidden rounded-xl border border-line bg-panel/40 p-5 transition-colors duration-300 hover:border-accent/40 md:grid-cols-[280px_1fr] md:p-6"
+        className="group relative grid grid-cols-[minmax(0,1fr)] gap-6 overflow-hidden rounded-xl border border-line bg-panel/40 p-5 transition-colors duration-300 hover:border-accent/40 md:grid-cols-[280px_minmax(0,1fr)] md:p-6"
       >
         <div
           aria-hidden
@@ -64,7 +64,7 @@ export default function ProjectRow({
             <button
               type="button"
               onClick={onOpen}
-              className="inline-flex items-center gap-2 rounded-md bg-accent/10 px-3.5 py-2 text-accent transition hover:bg-accent/20"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent/10 px-3.5 py-2.5 text-accent transition hover:bg-accent/20 sm:w-auto sm:py-2"
             >
               Read case study <ArrowRight size={16} />
             </button>
@@ -73,7 +73,7 @@ export default function ProjectRow({
                 href={p.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-muted transition hover:text-fg"
+                className="inline-flex items-center gap-2 py-1 text-muted transition hover:text-fg sm:py-0"
               >
                 <ExternalLink size={16} /> Live site
               </a>
@@ -83,7 +83,7 @@ export default function ProjectRow({
                 href={p.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-muted transition hover:text-fg"
+                className="inline-flex items-center gap-2 py-1 text-muted transition hover:text-fg sm:py-0"
               >
                 <Github size={16} /> Source code
               </a>

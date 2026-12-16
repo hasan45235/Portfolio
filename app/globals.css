@@ -22,6 +22,8 @@ html.lenis body {
 /* The page background comes from <html> so the glow layer can sit above it */
 body {
   @apply font-sans text-fg antialiased;
+  /* Safety net: nothing can ever make the page scroll sideways (clip keeps sticky elements working) */
+  overflow-x: clip;
 }
 
 /* Film grain: a tiny generated noise tile, no image file to download */

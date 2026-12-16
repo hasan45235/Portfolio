@@ -85,11 +85,11 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative mx-auto grid max-w-6xl gap-14 px-6 pb-24 pt-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pt-28">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-6 pb-16 pt-12 sm:gap-14 sm:pb-24 sm:pt-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] min-[1200px]:grid-cols-[1.1fr_1fr] lg:items-center lg:pt-28">
         <div>
           <h1
             aria-label={site.name}
-            className="font-display text-6xl font-semibold leading-[1.02] tracking-tight sm:text-8xl"
+            className="font-display text-[length:clamp(2.5rem,15vw,3.75rem)] font-semibold leading-[1.02] tracking-tight sm:text-8xl lg:text-[length:clamp(3.5rem,calc((100vw_-_6.5rem)_*_0.0935),6rem)]"
           >
             {words.map((word, i) => (
               <span key={word} aria-hidden className="-mb-[0.08em] block overflow-hidden pb-[0.08em]">
@@ -110,25 +110,27 @@ export default function Hero() {
           </motion.p>
 
           <motion.div {...fadeUp(0.6)} className="mt-9 flex flex-wrap items-center gap-3">
-            <a
-              href="#projects"
-              className="rounded-md bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:bg-white"
-            >
-              View projects
-            </a>
-            <a
-              href="#contact"
-              className="rounded-md border border-line px-5 py-3 text-sm font-semibold transition hover:border-accent hover:text-accent"
-            >
-              Get in touch
-            </a>
+            <div className="flex w-full items-center gap-3 sm:w-auto">
+              <a
+                href="#projects"
+                className="flex-1 rounded-md bg-accent px-5 py-3 text-center text-sm font-semibold text-ink transition hover:bg-white sm:flex-none"
+              >
+                View projects
+              </a>
+              <a
+                href="#contact"
+                className="flex-1 rounded-md border border-line px-5 py-3 text-center text-sm font-semibold transition hover:border-accent hover:text-accent sm:flex-none"
+              >
+                Get in touch
+              </a>
+            </div>
             <span className="mx-2 hidden h-6 w-px bg-line sm:block" aria-hidden />
             <a
               href={site.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="rounded-md p-2.5 text-muted transition hover:text-fg"
+              className="rounded-md p-3 text-muted transition hover:text-fg sm:p-2.5"
             >
               <Github size={20} />
             </a>
@@ -137,7 +139,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="rounded-md p-2.5 text-muted transition hover:text-fg"
+              className="rounded-md p-3 text-muted transition hover:text-fg sm:p-2.5"
             >
               <Linkedin size={20} />
             </a>
@@ -157,7 +159,7 @@ export default function Hero() {
                 200 OK
               </span>
             </div>
-            <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7 sm:text-sm">
+            <pre className="overflow-x-auto whitespace-pre-wrap break-words p-5 font-mono text-[12.5px] leading-7 sm:text-sm lg:text-[length:clamp(12px,1.15vw,14px)] min-[1200px]:whitespace-pre min-[1200px]:break-normal min-[1200px]:text-sm">
               {lines.map((line, i) => (
                 <motion.div
                   key={i}

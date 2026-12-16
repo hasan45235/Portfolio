@@ -65,7 +65,7 @@ export default function HowIWork() {
         className="relative mt-10 hidden md:block"
         style={{ height: `${steps.length * 55 + 40}vh` }}
       >
-        <div className="sticky top-28 grid items-start gap-10 lg:grid-cols-[1fr_1fr]">
+        <div className="sticky top-28 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-10">
           <ol className="relative space-y-7 border-l border-line pl-7">
             <motion.span
               aria-hidden

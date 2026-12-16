@@ -83,12 +83,12 @@ export default function CaseStudy({
           type="button"
           onClick={onClose}
           aria-label="Close case study"
-          className="absolute right-3 top-3 z-10 rounded-full border border-line bg-ink/80 p-2 text-muted backdrop-blur transition hover:text-fg"
+          className="absolute right-3 top-3 z-10 rounded-full border border-line bg-ink/80 p-2.5 text-muted backdrop-blur transition hover:text-fg sm:p-2"
         >
           <X size={18} />
         </button>
 
-        <div data-lenis-prevent className="max-h-[88vh] overflow-y-auto">
+        <div data-lenis-prevent className="max-h-[88dvh] overflow-y-auto">
           <div className="p-4 sm:p-6">
             <ProjectPreview project={p} className="aspect-[16/9]" sizes="768px" />
           </div>
