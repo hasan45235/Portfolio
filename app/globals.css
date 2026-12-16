@@ -7,6 +7,18 @@ html {
   background: #0e1424;
 }
 
+/* Lenis (smooth scroll library) needs these */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 body {
   @apply bg-ink font-sans text-fg antialiased;
 }
@@ -22,8 +34,17 @@ body {
   border-radius: 4px;
 }
 
+/* Slim scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #252e4a #0e1424;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
   }
 }

@@ -1,140 +1,120 @@
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { Bug, Compass, Eye, Github, Linkedin } from "lucide-react";
+import BackToTop from "@/components/BackToTop";
+import CopyEmail from "@/components/CopyEmail";
 import Hero from "@/components/Hero";
+import LearningPath from "@/components/LearningPath";
+import Marquee from "@/components/Marquee";
+import Navbar from "@/components/Navbar";
+import ProjectRow from "@/components/ProjectRow";
+import Reveal from "@/components/Reveal";
+import ScrollProgress from "@/components/ScrollProgress";
 import Section from "@/components/Section";
 import { learning, projects, site, skills, workflow } from "@/data/site";
+import { techIcons } from "@/lib/icons";
+
+const workflowIcons = [Eye, Compass, Bug];
 
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-line bg-ink/85 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 text-sm">
-          <a href="#top" className="font-display text-base font-semibold">
-            {site.name}
-          </a>
-          <ul className="flex gap-5 text-muted sm:gap-7">
-            <li><a className="transition hover:text-fg" href="#skills">Skills</a></li>
-            <li><a className="transition hover:text-fg" href="#projects">Projects</a></li>
-            <li className="hidden sm:block"><a className="transition hover:text-fg" href="#learning">Learning</a></li>
-            <li><a className="transition hover:text-fg" href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-      </header>
+      <ScrollProgress />
+      <Navbar />
 
       <main id="top">
         <Hero />
+        <Marquee />
 
         <Section id="skills" title="Skills">
-          <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
-            {skills.map((group) => (
-              <div key={group.group}>
+          <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+            {skills.map((group, i) => (
+              <Reveal key={group.group} delay={i * 0.08}>
                 <dt className="font-display text-lg font-semibold">{group.group}</dt>
-                <dd className="mt-1 text-muted">{group.items.join(", ")}</dd>
-              </div>
+                <dd className="mt-3">
+                  <ul className="flex flex-wrap gap-2">
+                    {group.items.map((item) => {
+                      const Icon = techIcons[item];
+                      return (
+                        <li
+                          key={item}
+                          className="flex items-center gap-2 rounded-full border border-line bg-panel/60 px-3 py-1.5 text-sm text-fg/90 transition duration-200 hover:-translate-y-0.5 hover:border-accent/60"
+                        >
+                          {Icon && <Icon size={15} className="text-accent" />}
+                          {item}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </dd>
+              </Reveal>
             ))}
           </dl>
         </Section>
 
         <Section id="projects" title="Projects">
-          <ul className="divide-y divide-line">
+          <ul className="space-y-6">
             {projects.map((p) => (
-              <li key={p.title} className="grid gap-4 py-8 first:pt-0 last:pb-0 lg:grid-cols-[1fr_auto]">
-                <div>
-                  <div className="flex items-baseline gap-3">
-                    <h3 className="font-display text-2xl font-semibold">{p.title}</h3>
-                    <span className="font-mono text-xs text-muted">{p.year}</span>
-                  </div>
-                  <p className="mt-2 max-w-xl leading-relaxed text-muted">{p.summary}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {p.stack.map((s) => (
-                      <li
-                        key={s}
-                        className="rounded border border-line px-2.5 py-1 font-mono text-xs text-fg/80"
-                      >
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="flex gap-4 text-sm font-semibold lg:flex-col lg:items-end lg:gap-2">
-                  {p.live && (
-                    <a
-                      href={p.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-accent hover:text-white"
-                    >
-                      Live site <ArrowUpRight size={16} />
-                    </a>
-                  )}
-                  {p.repo && (
-                    <a
-                      href={p.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-muted hover:text-fg"
-                    >
-                      Source code <ArrowUpRight size={16} />
-                    </a>
-                  )}
-                </div>
-              </li>
+              <ProjectRow key={p.title} project={p} />
             ))}
           </ul>
         </Section>
 
         <Section id="workflow" title="How I work">
-          <p className="max-w-xl text-lg leading-relaxed">{workflow.summary}</p>
-          <ul className="mt-8 grid gap-6 sm:grid-cols-3">
-            {workflow.points.map((pt) => (
-              <li key={pt.title}>
-                <h3 className="font-display text-lg font-semibold">{pt.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{pt.text}</p>
-              </li>
-            ))}
+          <Reveal>
+            <p className="max-w-xl text-lg leading-relaxed">{workflow.summary}</p>
+          </Reveal>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-3">
+            {workflow.points.map((pt, i) => {
+              const Icon = workflowIcons[i % workflowIcons.length];
+              return (
+                <Reveal as="li" key={pt.title} delay={i * 0.1}>
+                  <div className="h-full rounded-xl border border-line bg-panel/40 p-5 transition-colors duration-300 hover:border-accent/40">
+                    <Icon size={22} className="text-accent" />
+                    <h3 className="mt-4 font-display text-lg font-semibold">{pt.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{pt.text}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
           </ul>
         </Section>
 
         <Section id="learning" title="Learning now">
-          <p className="max-w-xl text-lg leading-relaxed">{learning.summary}</p>
-          <ul className="mt-6 grid gap-2 text-muted sm:grid-cols-2">
-            {learning.topics.map((t) => (
-              <li key={t} className="flex items-center gap-3">
-                <span className="h-1.5 w-1.5 rounded-full bg-warm" />
-                {t}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 max-w-xl text-muted">{learning.building}</p>
+          <Reveal>
+            <p className="max-w-xl text-lg leading-relaxed">{learning.summary}</p>
+          </Reveal>
+          <LearningPath steps={learning.path} />
+          <Reveal>
+            <p className="mt-10 max-w-xl text-muted">{learning.building}</p>
+          </Reveal>
         </Section>
 
         <Section id="contact" title="Contact">
-          <p className="max-w-xl font-display text-3xl font-semibold leading-tight sm:text-4xl">
-            Have a project or a role in mind? Send me a message.
-          </p>
-          <a
-            href={`mailto:${site.email}`}
-            className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:bg-white"
-          >
-            <Mail size={18} /> {site.email}
-          </a>
-          <div className="mt-6 flex gap-6 text-sm font-semibold">
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-muted hover:text-fg"
-            >
-              <Github size={18} /> GitHub
-            </a>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-muted hover:text-fg"
-            >
-              <Linkedin size={18} /> LinkedIn
-            </a>
-          </div>
+          <Reveal>
+            <p className="max-w-xl font-display text-3xl font-semibold leading-tight sm:text-5xl">
+              Have a project or a role in mind? Send me a message.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <CopyEmail email={site.email} />
+            <div className="mt-6 flex gap-6 text-sm font-semibold">
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-muted transition hover:text-fg"
+              >
+                <Github size={18} /> GitHub
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-muted transition hover:text-fg"
+              >
+                <Linkedin size={18} /> LinkedIn
+              </a>
+            </div>
+          </Reveal>
         </Section>
       </main>
 
@@ -143,6 +123,8 @@ export default function Home() {
           &copy; {new Date().getFullYear()} {site.name}. Built with Next.js and Tailwind CSS.
         </div>
       </footer>
+
+      <BackToTop />
     </>
   );
 }

@@ -8,6 +8,8 @@ export type Project = {
   year: string;
   summary: string;
   stack: string[];
+  hue: number; // 0-360, colour of the placeholder preview (ignored if you add an image)
+  image?: string; // optional screenshot, e.g. "/projects/taskboard.png" (put the file in /public/projects)
   live?: string; // link to the deployed app (leave out if none)
   repo?: string; // link to the GitHub repository
 };
@@ -44,6 +46,7 @@ export const projects: Project[] = [
     summary:
       "A team kanban board with sign-in, shared boards and live updates when a teammate moves a card.",
     stack: ["MongoDB", "Express", "React", "Node.js", "Socket.io"],
+    hue: 205,
     live: "https://example.com",
     repo: "https://github.com/your-username/taskboard",
   },
@@ -53,6 +56,7 @@ export const projects: Project[] = [
     summary:
       "An online store with product search, a cart, card payments and an admin page for managing orders.",
     stack: ["Next.js", "PostgreSQL", "Prisma", "Stripe", "Tailwind CSS"],
+    hue: 265,
     live: "https://example.com",
     repo: "https://github.com/your-username/shoplane",
   },
@@ -62,6 +66,7 @@ export const projects: Project[] = [
     summary:
       "A mobile app that tracks daily spending, sorts it into categories and shows a monthly summary.",
     stack: ["React Native", "Node.js", "PostgreSQL"],
+    hue: 155,
     repo: "https://github.com/your-username/pocket-ledger",
   },
   {
@@ -70,6 +75,7 @@ export const projects: Project[] = [
     summary:
       "A link shortener with click analytics, so you can see which links get used and when.",
     stack: ["Next.js", "Prisma", "PostgreSQL"],
+    hue: 35,
     live: "https://example.com",
     repo: "https://github.com/your-username/linkly",
   },
@@ -78,14 +84,31 @@ export const projects: Project[] = [
 export const learning = {
   summary:
     "I'm learning data engineering: moving data from where it's created to where people can use it.",
-  topics: [
-    "SQL and data modeling",
-    "Python for ETL scripts",
-    "Workflow tools like Airflow",
-    "Transforming data with dbt",
+  // In the order I'm learning them
+  path: [
+    {
+      title: "SQL and data modeling",
+      note: "Writing queries and designing tables that stay easy to change.",
+      status: "Learning now",
+    },
+    {
+      title: "Python for ETL",
+      note: "Scripts that extract data, clean it and load it somewhere useful.",
+      status: "Up next",
+    },
+    {
+      title: "Workflow tools like Airflow",
+      note: "Scheduling pipelines so they run on their own and report failures.",
+      status: "Up next",
+    },
+    {
+      title: "Transforming data with dbt",
+      note: "Turning raw tables into clean ones with tested SQL.",
+      status: "Up next",
+    },
   ],
   building:
-    "Next up: a small pipeline that pulls data from an API, cleans it and loads it into PostgreSQL.",
+    "The goal: a small pipeline that pulls data from an API, cleans it and loads it into PostgreSQL.",
 };
 
 export const workflow = {
