@@ -1,10 +1,10 @@
 # Muhammad Hasan: Portfolio
 
-Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and Lucide icons.
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion and Lucide icons.
 
 ## 1. Run it on your computer
 
-1. Install Node.js 18.18 or newer from https://nodejs.org
+1. Install a supported Node.js LTS release (minimum 20.9.0) from https://nodejs.org
 2. Open a terminal in this folder and run:
 
 ```bash

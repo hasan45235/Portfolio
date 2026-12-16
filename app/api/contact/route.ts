@@ -8,8 +8,7 @@ const schema = z.object({
   email: z
     .string()
     .trim()
-    .email("Please enter a valid email address.")
-    .max(120, "That email is too long."),
+    .pipe(z.email("Please enter a valid email address.").max(120, "That email is too long.")),
   message: z
     .string()
     .trim()
@@ -66,7 +65,7 @@ export async function POST(req: Request) {
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    const flat = parsed.error.flatten().fieldErrors;
+    const flat = z.flattenError(parsed.error).fieldErrors;
     const fieldErrors = {
       name: flat.name?.[0],
       email: flat.email?.[0],
