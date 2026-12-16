@@ -2,8 +2,9 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Github, Linkedin } from "lucide-react";
-import type { MouseEvent, ReactNode } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { site } from "@/data/site";
+import GlowField from "./GlowField";
 
 const K = ({ children }: { children: ReactNode }) => (
   <span className="text-accent">{children}</span>
@@ -19,6 +20,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   const reduce = useReducedMotion();
+  const [webgl, setWebgl] = useState(false); // true once the WebGL glow is running
   const { scrollY } = useScroll();
   // The JSON card drifts up slightly as you scroll away
   const cardY = useTransform(scrollY, [0, 600], [0, -40]);
@@ -64,15 +66,19 @@ export default function Hero() {
 
   return (
     <section onMouseMove={onMove} className="relative overflow-hidden">
+      {/* Live WebGL light. Desktop only; everyone else keeps the static glow below. */}
+      <GlowField onActiveChange={setWebgl} />
       {/* Dot grid, faded toward the edges */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 [background-image:radial-gradient(#252E4A_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_75%)]"
       />
-      {/* Light that follows the cursor */}
+      {/* Simple glow: follows the cursor, and stays as the fallback when WebGL isn't running */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-1000 ${
+          webgl ? "opacity-0" : "opacity-100"
+        }`}
         style={{
           background:
             "radial-gradient(600px circle at var(--mx, 70%) var(--my, 30%), rgba(124,196,255,0.12), transparent 60%)",
