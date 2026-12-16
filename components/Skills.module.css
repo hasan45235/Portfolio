@@ -1,0 +1,82 @@
+.shell { container-type: inline-size; }
+.packet { animation-name: travel; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.tabs {
+  display: flex;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid #252e4a;
+  background: #0e142480;
+}
+.tabs button {
+  flex: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: #a3aec9;
+  padding: 9px 14px;
+  border-radius: 6px;
+}
+.tabs button:hover { color: white; }
+.tabs button[aria-pressed=true] { color: #9bd2ff; background: #7cc4ff20; }
+.map {
+  position: relative;
+  display: grid;
+  grid-template-areas: 'web api sql' 'mobile auth mongo';
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  padding: 44px 4%;
+  gap: 74px 12%;
+  align-items: center;
+  background-image: radial-gradient(#7cc4ff24 .85px,transparent 1px), radial-gradient(ellipse at 50% 40%,#465a9726,transparent 72%);
+  background-size: 18px 18px, 100% 100%;
+}
+.node {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 17px;
+  text-align: left;
+  background: linear-gradient(120deg, color-mix(in srgb,currentColor 6%,#151c31),#11192b);
+  border: 1px solid color-mix(in srgb,currentColor 36%,#252e4a);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px #0002;
+  transition: opacity .2s, border-color .2s, box-shadow .2s;
+}
+.node[data-dim=true] { opacity: .48; }
+.node[data-lit=true], .node:focus-visible {
+  opacity: 1;
+  border-color: currentColor;
+  box-shadow: 0 0 25px color-mix(in srgb,currentColor 20%,transparent);
+}
+.layer { font: 11px var(--font-mono),monospace; letter-spacing: .06em; text-transform: uppercase; }
+.title { display:flex; align-items:center; gap:8px; font: 600 18px/1.2 var(--font-display),sans-serif; }
+.tools { color: #b7c1d9; font-size:13px; line-height:1.6; }
+@container (max-width: 790px) {
+  .node { padding: 12px; }
+  .title { font-size: 16px; gap: 6px; }
+  .map { column-gap: 10%; }
+}
+@container (max-width: 680px) {
+  .map {
+    grid-template-areas: 'web mobile' 'api auth' 'sql mongo';
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    padding: 28px 4%;
+    gap: 62px 10%;
+    align-items: stretch;
+  }
+  .node { align-content:center; justify-items:center; text-align:center; padding:14px 6px; }
+  .title { flex-direction:column; }
+  .tabs { width:100%; }
+  .tabs button { padding: 10px 3px; }
+}
+@container (max-width: 365px) {
+  .map { padding-inline: 2%; gap: 52px 8%; }
+  .node { padding-inline: 3px; }
+  .title { font-size: 14px; }
+  .layer { font-size: 10px; letter-spacing: 0; }
+  .tools { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .node { transition: none; }
+  .packet { animation: none; display: none; }
+}

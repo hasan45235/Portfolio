@@ -12,8 +12,8 @@ import ProjectsList from "@/components/ProjectsList";
 import Reveal from "@/components/Reveal";
 import ScrollProgress from "@/components/ScrollProgress";
 import Section from "@/components/Section";
-import { learning, projects, site, skills } from "@/data/site";
-import { techIcons } from "@/lib/icons";
+import Skills from "@/components/Skills";
+import { learning, projects, site } from "@/data/site";
 
 export default function Home() {
   return (
@@ -34,29 +34,7 @@ export default function Home() {
         </Section>
 
         <Section id="skills" title="Skills">
-          <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-            {skills.map((group, i) => (
-              <Reveal key={group.group} delay={i * 0.08}>
-                <dt className="font-display text-lg font-semibold">{group.group}</dt>
-                <dd className="mt-3">
-                  <ul className="flex flex-wrap gap-2">
-                    {group.items.map((item) => {
-                      const Icon = techIcons[item];
-                      return (
-                        <li
-                          key={item}
-                          className="flex items-center gap-2 rounded-full border border-line bg-panel/60 px-3 py-1.5 text-sm text-fg/90 transition duration-200 hover:-translate-y-0.5 hover:border-accent/60"
-                        >
-                          {Icon && <Icon size={15} className="shrink-0 text-accent" />}
-                          {item}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </dd>
-              </Reveal>
-            ))}
-          </dl>
+          <Skills />
         </Section>
 
         <Section id="workflow" title="How I work">
