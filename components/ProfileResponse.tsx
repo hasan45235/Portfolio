@@ -8,6 +8,7 @@ import { site } from "@/data/site";
 const response = JSON.stringify({
   name: site.name,
   role: site.role,
+  location: site.location,
   stack: site.stackShort,
   learning: "data engineering",
   workflow: "AI-assisted, human-reviewed",

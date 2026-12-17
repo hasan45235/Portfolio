@@ -57,8 +57,10 @@ const jsonLd = {
   "@type": "Person",
   name: site.name,
   jobTitle: site.role,
+  email: site.email,
   url: site.url,
-  sameAs: [site.github, site.linkedin],
+  homeLocation: { "@type": "Place", name: site.location },
+  sameAs: [site.github, ...(site.linkedin ? [site.linkedin] : [])],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

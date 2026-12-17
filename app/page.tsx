@@ -70,14 +70,16 @@ export default function Home() {
                 >
                   <Github size={18} /> GitHub
                 </a>
-                <a
-                  href={site.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-muted transition hover:text-fg"
-                >
-                  <Linkedin size={18} /> LinkedIn
-                </a>
+                {site.linkedin && (
+                  <a
+                    href={site.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-muted transition hover:text-fg"
+                  >
+                    <Linkedin size={18} /> LinkedIn
+                  </a>
+                )}
               </div>
             </Reveal>
             <Reveal delay={0.1}>

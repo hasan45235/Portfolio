@@ -152,15 +152,17 @@ export default function CommandPalette({
             <Github size={17} />
             Open GitHub
           </Command.Item>
-          <Command.Item
-            value="Open LinkedIn"
-            keywords={["profile", "connect"]}
-            onSelect={() => run(() => window.open(site.linkedin, "_blank", "noopener,noreferrer"))}
-            className={item}
-          >
-            <Linkedin size={17} />
-            Open LinkedIn
-          </Command.Item>
+          {site.linkedin && (
+            <Command.Item
+              value="Open LinkedIn"
+              keywords={["profile", "connect"]}
+              onSelect={() => run(() => window.open(site.linkedin, "_blank", "noopener,noreferrer"))}
+              className={item}
+            >
+              <Linkedin size={17} />
+              Open LinkedIn
+            </Command.Item>
+          )}
           {site.resume && (
             <Command.Item
               value="Download resume"

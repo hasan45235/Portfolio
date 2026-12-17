@@ -1,74 +1,132 @@
 import { learning } from "./site";
 
-// A personal changelog, not the repository's commit log. Newest first.
+// Selected public-project milestones; branch labels are thematic, not literal Git refs.
 export type Milestone = {
   id: string;
-  branch: "main" | "data" | "mobile" | "api";
+  branch: "main" | "data" | "community" | "realtime" | "product" | "api";
+  date: string;
   title: string;
   story: string;
-  diff?: { file: string; before?: string; after: string[] };
-  link?: { href: string; label: string };
+  snapshot?: { file: string; lines: string[] };
+  profile?: boolean;
+  links?: { href: string; label: string }[];
 };
 
 export const journey: Milestone[] = [
   {
-    id: "profile",
-    branch: "main",
-    title: "Build and ship full stack apps",
-    story: "I work across the stack, from the first screen to the database behind it. AI helps me draft code, but I review and test what I ship.",
-    link: { href: "#workflow", label: "How I work" },
-  },
-  {
-    id: "pipelines",
+    id: "learning",
     branch: "data",
-    title: "Explore data engineering",
-    story: `I'm learning ${learning.path[0].title} by tracing what happens to data after an API responds. ${learning.building}`,
-    diff: {
-      file: "pipeline.ts",
-      before: "return fetchRows();",
-      after: ["const rows = await fetchRows();", "const data = clean(rows);", "await loadIntoPostgres(data);"],
+    date: "Now",
+    title: "Follow the data beyond the API",
+    story: `${learning.summary} I'm working toward a small pipeline that pulls from an API, cleans the records, and loads them into PostgreSQL.`,
+    snapshot: {
+      file: "learning.md",
+      lines: [
+        `Current: ${learning.path[0].title}`,
+        `Next: ${learning.path[1].title}`,
+        "Project goal: API -> clean -> PostgreSQL",
+      ],
     },
-    link: { href: "#learning", label: "What I'm learning" },
+    links: [{ href: "#learning", label: "Learning roadmap" }],
   },
   {
-    id: "merge",
+    id: "portfolio",
     branch: "main",
-    title: "Connect the interface to the API",
-    story: "A button click is only the beginning. I like following the request through the server and back to the screen, especially when something goes wrong. What does the user see if a save fails?",
-    diff: {
-      file: "save.ts",
-      before: "setStatus('saved');",
-      after: ["setStatus('saving');", "const result = await saveChanges();", "setStatus(result.ok ? 'saved' : 'retry');"],
-    },
-    link: { href: "#projects", label: "View projects" },
+    date: "Dec '26",
+    title: "Build a portfolio around how I think",
+    story: "I wanted more than a list of tools. This portfolio brings together the work I build, the way I approach engineering, and what I want to learn next.",
+    profile: true,
+    links: [{ href: "https://github.com/hasan45235/Portfolio", label: "Portfolio repository" }],
   },
   {
-    id: "native",
-    branch: "mobile",
-    title: "Take React beyond the browser",
-    story: "React Native lets me bring familiar ideas to a phone. A small screen changes the decisions I make: what needs a tap, what belongs within thumb reach, and what can disappear?",
-    diff: {
-      file: "Action.tsx",
-      before: "<button onClick={save}>Save</button>",
-      after: ["<Pressable onPress={save}>", "  <Text>Save</Text>", "</Pressable>"],
+    id: "community",
+    branch: "community",
+    date: "Jul-Aug '26",
+    title: "Build EchoVia, feature by feature",
+    story: "I developed a social platform in Next.js, adding its pieces over time: posts, community pages, comments, reactions, and image uploads.",
+    snapshot: {
+      file: "EchoVia-SMP/package.json",
+      lines: [
+        "Next.js 16 + React 19",
+        "Prisma + PostgreSQL",
+        "Cloudinary media uploads",
+        "Posts, comments, and reactions",
+      ],
     },
+    links: [{ href: "https://github.com/hasan45235/EchoVia-SMP", label: "EchoVia repository" }],
   },
   {
-    id: "storage",
+    id: "realtime",
+    branch: "realtime",
+    date: "Jun-Jul '26",
+    title: "Connect a video-calling client to its backend",
+    story: "I worked across a React client and a separate Express backend, using Socket.IO for real-time communication and configuring TURN servers for calls.",
+    snapshot: {
+      file: "Video-Call / Video-Call-Backend",
+      lines: [
+        "Client: Vite + React + Socket.IO",
+        "Server: Express + Socket.IO",
+        "Persistence: MongoDB + Mongoose",
+        "TURN server configuration",
+      ],
+    },
+    links: [
+      { href: "https://github.com/hasan45235/Video-Call", label: "Client repository" },
+      { href: "https://github.com/hasan45235/Video-Call-Backend", label: "Backend repository" },
+    ],
+  },
+  {
+    id: "product",
+    branch: "product",
+    date: "Jan-Jul '26",
+    title: "Design workflows for different roles",
+    story: "On ODAS, I worked on the React frontend for patient, doctor, and admin experiences, including scheduling and account controls.",
+    snapshot: {
+      file: "ODAS-Frontend/package.json",
+      lines: [
+        "React 19 + Material UI",
+        "Patient, doctor, and admin panels",
+        "Doctor scheduling and signup",
+        "User inactivation controls",
+      ],
+    },
+    links: [{ href: "https://github.com/hasan45235/ODAS-Frontend", label: "ODAS frontend repository" }],
+  },
+  {
+    id: "notebook",
     branch: "api",
-    title: "Move data out of local state",
-    story: "A list in memory works until someone reloads the page. Building REST APIs with Node.js and Express brought me to the other half of the problem: how to store, relate and retrieve records.",
-    diff: {
-      file: "projects.ts",
-      before: "const projects = [];",
-      after: ["const projects = await prisma.project.findMany({", "  orderBy: { createdAt: 'desc' },", "});"],
+    date: "Nov '25",
+    title: "Give notes an account-backed home",
+    story: "I connected a React notes interface to an Express and MongoDB backend. JWT authentication and user-scoped routes keep each person's notes tied to their account.",
+    snapshot: {
+      file: "inotebook-Backend/routes/notes.js",
+      lines: [
+        "JWT-authenticated note routes",
+        "Fetch notes for the signed-in user",
+        "Create, update, and delete notes",
+        "Validate input before saving",
+      ],
     },
+    links: [
+      { href: "https://github.com/hasan45235/inotebook", label: "Frontend repository" },
+      { href: "https://github.com/hasan45235/inotebook-Backend", label: "Backend repository" },
+    ],
   },
   {
-    id: "init",
+    id: "news",
     branch: "main",
-    title: "Start with a page in the browser",
-    story: "What I love about the web is the short distance between an idea and something I can try. A little HTML, some CSS, a refresh, and there's a page I can share.",
-    diff: { file: "index.html", after: ["<main>", "  <h1>Hello, world.</h1>", "</main>"] },
+    date: "Oct '25",
+    title: "Build a focused news reader",
+    story: "I built a React reader for US headlines using NewsAPI, with category browsing, infinite scroll, keyword and source filters, and light and dark themes.",
+    snapshot: {
+      file: "News-Monkey-React/README.md",
+      lines: [
+        "React + NewsAPI",
+        "Seven headline categories",
+        "Infinite scroll and source filters",
+        "Light and dark themes",
+      ],
+    },
+    links: [{ href: "https://github.com/hasan45235/News-Monkey-React", label: "News Monkey repository" }],
   },
 ];

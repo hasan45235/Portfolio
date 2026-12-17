@@ -24,14 +24,14 @@ export const site = {
   intro:
     "I build full stack web and mobile apps with Next.js, the MERN stack and PostgreSQL.",
 
-  // TODO: after your first Vercel deploy, put your real address here.
-  // It's used for the link preview image (LinkedIn, WhatsApp) and Google.
-  url: "https://your-portfolio.vercel.app",
+  // Used for canonical metadata, search engines, and link previews.
+  url: "https://folio-h2.vercel.app",
 
-  // TODO: replace these with your real links
-  email: "your.email@example.com",
-  github: "https://github.com/your-username",
-  linkedin: "https://www.linkedin.com/in/your-username",
+  email: "muhammadhsn72@gmail.com",
+  github: "https://github.com/hasan45235",
+  // Add the direct profile URL when available; don't link visitors to a placeholder.
+  linkedin: undefined as string | undefined,
+  location: "Karachi, Pakistan",
 
   // Your photo: put the file in /public and set the path, e.g. "/photo.jpg"
   // (a square or portrait photo works best). Leave undefined to show your initials.

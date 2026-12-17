@@ -18,7 +18,7 @@ npm run dev
 
 You never need to touch the design files to change content. Open `data/site.ts` and replace:
 
-- `email`, `github`, `linkedin` with your real links
+- `url`, `email`, `github` and `location` with your details; add `linkedin` when you have the direct profile URL
 - the `projects` list with your real projects (title, summary, stack, live link, repo link)
 - `skills`, `learning` and `workflow` text if you want to reword anything
 
@@ -62,11 +62,11 @@ Portfolio
 The form works out of the box on your computer, but it needs an email service to actually deliver messages.
 
 1. Create a free account at https://resend.com and create an API key.
-2. Copy `.env.example` to a new file named `.env.local` and fill in the values:
-   - `RESEND_API_KEY`: your key
-   - `CONTACT_TO_EMAIL`: the inbox that should receive messages (use the same email you signed up to Resend with while testing)
+2. Copy `.env.example` to a new file named `.env.local` and add your `RESEND_API_KEY`.
+   - The recipient defaults to the public contact email in `data/site.ts` (`muhammadhsn72@gmail.com`).
+   - `CONTACT_TO_EMAIL` can override that inbox. Resend's test sender can only deliver to the email address on your Resend account; use the same Gmail for both, or verify a sending domain in Resend.
 3. Restart `npm run dev` and send yourself a test message.
-4. On Vercel: open your project, then Settings, then Environment Variables, and add the same two values. Redeploy.
+4. On Vercel: open your project, then Settings, then Environment Variables, add `RESEND_API_KEY` (and `CONTACT_TO_EMAIL` only if overriding the default), then redeploy.
 
 `.env.local` is ignored by git, so your key never goes to GitHub. Never paste it into a file that gets committed.
 

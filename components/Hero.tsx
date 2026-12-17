@@ -96,15 +96,17 @@ export default function Hero() {
             >
               <Github size={20} />
             </a>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
-              className="rounded-md p-3 text-muted transition hover:text-fg sm:p-2.5"
-            >
-              <Linkedin size={20} />
-            </a>
+            {site.linkedin && (
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="rounded-md p-3 text-muted transition hover:text-fg sm:p-2.5"
+              >
+                <Linkedin size={20} />
+              </a>
+            )}
           </motion.div>
         </div>
 
